@@ -16,6 +16,7 @@ func main() {
 	userController := controller.NewUserController()
 	router.Post("/create", userController.CreateUser)
 	router.Put("/update", userController.UpdateUser)
+	router.Delete("/{id}", userController.DeleteUser)
 
 	err := http.ListenAndServe(":3030", router)
 	if err != nil {

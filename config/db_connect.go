@@ -13,7 +13,7 @@ func migrateDB(db *gorm.DB, isMigrate bool) error {
 	if isMigrate {
 		err := db.AutoMigrate(
 			&model.User{},
-			&model.Address{},
+			&model.Profile{},
 		)
 		if err != nil {
 			log.Fatal("Failed to migrate tables: ", err)

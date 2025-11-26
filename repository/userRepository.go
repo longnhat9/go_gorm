@@ -11,6 +11,7 @@ type userRepository struct{}
 type UserRepository interface {
 	CreateUser(user *model.User) (*model.User, error)
 	UpdateUser(user *model.User) (*model.User, error)
+	DeleteUser(id int) error
 }
 
 func (u *userRepository) CreateUser(user *model.User) (*model.User, error) {
@@ -36,6 +37,14 @@ func (u *userRepository) UpdateUser(user *model.User) (*model.User, error) {
 		return nil, resultErr
 	}
 	return user, nil
+}
+
+func (u *userRepository) DeleteUser(id int) error {
+	db := config.GetDB()
+	if err := db.Debug().Delete(&model.User{}, id).Error; err != nil {
+		return err
+	}
+	return nil
 }
 
 func NewUserRepository() UserRepository {
